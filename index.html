@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kata nya mirip dasha taran — Join Server</title>
+<link rel="icon" href="icon-512.png">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #0d0d10; color: #f2f2f2; padding: 24px;
+  }
+  body::before {
+    content: ""; position: fixed; inset: -24px; z-index: -2;
+    background: url('background.jpg') center / cover no-repeat;
+    filter: blur(3px) brightness(.82);
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: -1;
+    background: linear-gradient(to bottom, rgba(13,13,16,.20) 0%, rgba(13,13,16,.48) 55%, rgba(13,13,16,.95) 100%);
+  }
+  main { position: relative; }
+  main { width: 100%; max-width: 420px; text-align: center; }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: 1px; }
+  .sub { color: #9a9aa3; margin: 0 0 24px; font-size: 14px; }
+  a.btn {
+    display: block; padding: 14px 18px; margin: 12px 0; border-radius: 12px;
+    font-weight: 700; font-size: 16px; text-decoration: none; color: #fff;
+  }
+  a.primary { background: #e8232a; }
+  a.secondary { background: #232329; border: 1px solid #34343c; }
+  .hint { color: #9a9aa3; font-size: 13px; line-height: 1.5; margin-top: 18px; }
+  .manual {
+    margin-top: 20px; padding: 12px; border-radius: 12px; background: #16161a;
+    font-size: 14px; line-height: 1.6; text-align: left;
+  }
+  .manual b { color: #fff; }
+  code { font-family: ui-monospace, Consolas, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>kata nya mirip dasha taran</h1>
+  <p class="sub">Membuka Minecraft dan masuk ke server…</p>
+
+  <a class="btn primary" href="minecraft://connect/?serverUrl=ns2.nehanstore.my.id&serverPort=19150">▶ LANGSUNG MAIN</a>
+  <a class="btn secondary" href="minecraft://?addExternalServer=BLUENODE|ns2.nehanstore.my.id:19150">+ Tambah ke Daftar Server</a>
+
+  <p class="hint">Kalau Minecraft tidak terbuka otomatis, tap tombol <b>LANGSUNG MAIN</b> di atas.<br>
+  Di Xbox/PS (tidak bisa klik link), tambahkan manual:</p>
+
+  <div class="manual">
+    Nama Server: <b>kata nya mirip dasha taran</b><br>
+    Alamat: <b><code>ns2.nehanstore.my.id</code></b><br>
+    Port: <b>19150</b>
+  </div>
+</main>
+<script>
+  var JOIN = "minecraft://connect/?serverUrl=ns2.nehanstore.my.id&serverPort=19150";
+  // Auto-redirect hanya saat dibuka dari hosting https (GitHub Pages).
+  // Saat dibuka sebagai file lokal, redirect dimatikan supaya preview tidak membuka game.
+  if (location.protocol === "https:" || location.protocol === "http:") {
+    setTimeout(function () { window.location.href = JOIN; }, 900);
+  }
+</script>
+</body>
+</html>
