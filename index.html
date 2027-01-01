@@ -8,9 +8,9 @@
 <style>
   * { box-sizing: border-box; }
   body {
-    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: #0d0d10; color: #f2f2f2; padding: 24px;
+    background: #0d0d10; color: #f2f2f2; padding: 40px 16px 56px;
   }
   body::before {
     content: ""; position: fixed; inset: -24px; z-index: -2;
@@ -21,32 +21,69 @@
     content: ""; position: fixed; inset: 0; z-index: -1;
     background: linear-gradient(to bottom, rgba(13,13,16,.20) 0%, rgba(13,13,16,.48) 55%, rgba(13,13,16,.95) 100%);
   }
-  main { position: relative; }
-  main { width: 100%; max-width: 420px; text-align: center; }
+  main { position: relative; width: 100%; max-width: 680px; }
+  header { text-align: center; }
   h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: 1px; }
-  .sub { color: #9a9aa3; margin: 0 0 24px; font-size: 14px; }
+  .sub { color: #9a9aa3; margin: 0 0 22px; font-size: 14px; }
   a.btn {
     display: block; padding: 14px 18px; margin: 12px 0; border-radius: 12px;
     font-weight: 700; font-size: 16px; text-decoration: none; color: #fff;
   }
   a.primary { background: #e8232a; }
   a.secondary { background: #232329; border: 1px solid #34343c; }
-  .hint { color: #9a9aa3; font-size: 13px; line-height: 1.5; margin-top: 18px; }
+  .auto { color: #8a8a93; font-size: 12.5px; margin: 8px 0 0; min-height: 18px; }
+  .auto a { color: #cfcfd6; }
+  .hint { color: #9a9aa3; font-size: 13px; line-height: 1.5; margin-top: 18px; text-align: center; }
   .manual {
-    margin-top: 20px; padding: 12px; border-radius: 12px; background: #16161a;
-    font-size: 14px; line-height: 1.6; text-align: left;
+    margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: #16161a;
+    font-size: 14px; line-height: 1.6; text-align: left; border: 1px solid #26262c;
   }
   .manual b { color: #fff; }
   code { font-family: ui-monospace, Consolas, monospace; }
+  .card {
+    margin-top: 16px; padding: 16px 18px; border-radius: 14px;
+    background: rgba(22,22,26,.92); border: 1px solid #2a2a31;
+    text-align: left; backdrop-filter: blur(4px);
+  }
+  .card h2 { font-size: 17px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+  .card h2 .tag {
+    font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase;
+    color: #111; background: #ffd166; padding: 2px 7px; border-radius: 999px;
+  }
+  .card h2 .tag.free { background: #7ee787; }
+  .note { color: #9a9aa3; font-size: 12.5px; line-height: 1.55; margin: 10px 0 0; }
+  .note b { color: #d8d8de; }
+  .cmd { display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; align-items: baseline; margin-top: 4px; }
+  .cmd code {
+    background: #1e1e24; border: 1px solid #34343c; border-radius: 6px;
+    padding: 2px 7px; font-size: 13px; color: #fff; white-space: nowrap;
+  }
+  .cmd span { font-size: 13.5px; color: #cfcfd6; line-height: 1.45; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 4px; }
+  th, td { padding: 7px 6px; border-bottom: 1px solid #26262c; text-align: left; }
+  th { color: #9a9aa3; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .3px; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  .price { color: #ffd166; font-weight: 700; }
+  .foot { color: #8a8a93; font-size: 12.5px; text-align: center; margin-top: 18px; line-height: 1.5; }
+  @media (max-width: 420px) {
+    h1 { font-size: 24px; }
+    .card { padding: 14px; }
+    .cmd { grid-template-columns: 1fr; gap: 2px 0; }
+    .cmd span { margin-bottom: 8px; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <h1>kata nya mirip dasha taran</h1>
-  <p class="sub">Membuka Minecraft dan masuk ke server…</p>
+  <header>
+    <h1>kata nya mirip dasha taran</h1>
+    <p class="sub">Server Minecraft Bedrock · <code>ns2.nehanstore.my.id:19150</code></p>
 
-  <a class="btn primary" href="minecraft://connect/?serverUrl=ns2.nehanstore.my.id&serverPort=19150">▶ LANGSUNG MAIN</a>
-  <a class="btn secondary" href="minecraft://?addExternalServer=DASHATARAN|ns2.nehanstore.my.id:19150">+ Tambah ke Daftar Server</a>
+    <a class="btn primary" href="minecraft://connect/?serverUrl=ns2.nehanstore.my.id&serverPort=19150">▶ LANGSUNG MAIN</a>
+    <a class="btn secondary" href="minecraft://?addExternalServer=DASHATARAN|ns2.nehanstore.my.id:19150">+ Tambah ke Daftar Server</a>
+    <p class="auto" id="autoNote"></p>
+  </header>
 
   <p class="hint">Kalau Minecraft tidak terbuka otomatis, tap tombol <b>LANGSUNG MAIN</b> di atas.<br>
   Di Xbox/PS (tidak bisa klik link), tambahkan manual:</p>
@@ -56,14 +93,101 @@
     Alamat: <b><code>ns2.nehanstore.my.id</code></b><br>
     Port: <b>19150</b>
   </div>
+
+  <section class="card">
+    <h2>Command Pemain</h2>
+    <div class="cmd">
+      <code>/help</code><span>Tampilkan daftar perintah</span>
+      <code>/pos</code><span>Buka panel Pos Teleport (buat, teleport, kelola pos)</span>
+      <code>/pos &lt;nama&gt;</code><span>Langsung teleport ke pos tersimpan</span>
+      <code>/sethome</code><span>Simpan titik home di posisi sekarang</span>
+      <code>/home</code><span>Teleport ke titik home</span>
+      <code>/tpa &lt;nama&gt;</code><span>Kirim permintaan teleport ke pemain lain</span>
+      <code>/tpaccept</code><span>Terima permintaan teleport</span>
+      <code>/tpdeny</code><span>Tolak permintaan teleport</span>
+      <code>/mining</code><span>Nyalakan / matikan mining boost: Haste II saat memegang pickaxe, Night Vision saat memegang sumber cahaya</span>
+      <code>/land</code><span>Di luar land: Toko Land Claim. Di dalam land: kelola klaim (expand, teammate, rename, PvP, unclaim)</span>
+    </div>
+    <p class="note"><b>Catatan:</b> <code>/tpa</code> tanpa nama juga membuka panel Pos Teleport. Command pengaturan musim, Auto Tool Switch, DoubleHands, dan QoF hanya untuk admin/console.</p>
+  </section>
+
+  <section class="card">
+    <h2>Harga Pos Teleport <span class="tag">XP Level</span></h2>
+    <table>
+      <thead><tr><th>Item</th><th class="num">Harga</th></tr></thead>
+      <tbody>
+        <tr><td>Buat pos baru</td><td class="num price">5 XP level</td></tr>
+        <tr><td>Slot awal</td><td class="num">5 pos</td></tr>
+        <tr><td>Tambah slot (+3 slot pos)</td><td class="num price">20 XP level</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Biaya memakai <b>XP level</b>. Nama pos maksimal 24 karakter. Pos tidak bisa dibuat di dalam land milik orang lain, kecuali kamu pemilik/teammate atau admin.</p>
+  </section>
+
+  <section class="card">
+    <h2>Harga Land Claim <span class="tag">XP Level</span></h2>
+    <table>
+      <thead><tr><th>Radius</th><th class="num">Total Harga</th><th class="num">Expand</th><th class="num">Refund Unclaim</th></tr></thead>
+      <tbody>
+        <tr><td>50 blok</td><td class="num price">15 XP</td><td class="num">— (klaim awal)</td><td class="num">7 XP</td></tr>
+        <tr><td>100 blok</td><td class="num price">30 XP</td><td class="num">+15 XP</td><td class="num">15 XP</td></tr>
+        <tr><td>150 blok</td><td class="num price">55 XP</td><td class="num">+25 XP</td><td class="num">27 XP</td></tr>
+        <tr><td>200 blok</td><td class="num price">90 XP</td><td class="num">+35 XP</td><td class="num">45 XP</td></tr>
+        <tr><td>250 blok</td><td class="num price">135 XP</td><td class="num">+45 XP</td><td class="num">67 XP</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Klaim awal dibuat dengan <b>Land Claim Block (15 XP level)</b> di <code>/land</code> saat di luar land — letakkan block di titik tengah lahan, block langsung menghilang setelah klaim radius 50 terbentuk. Maksimal <b>3 klaim</b> per pemain, <b>20 teammate</b> per klaim, jarak minimal <b>5 blok</b> antar batas klaim. Unclaim mengembalikan <b>1/2 total harga</b>.</p>
+  </section>
+
+  <section class="card">
+    <h2>Gratis <span class="tag free">Tanpa XP</span></h2>
+    <div class="cmd">
+      <code>/sethome</code><span>Simpan titik home</span>
+      <code>/home</code><span>Teleport ke home</span>
+      <code>/tpa &lt;nama&gt;</code><span>Minta teleport ke pemain lain</span>
+      <code>/tpaccept · /tpdeny</code><span>Terima / tolak permintaan teleport</span>
+      <code>/mining</code><span>Toggle mining boost on/off</span>
+    </div>
+  </section>
+
+  <p class="foot">Tanpa cheat · Tanpa /give · Semua item didapat dari survival</p>
 </main>
 <script>
   var JOIN = "minecraft://connect/?serverUrl=ns2.nehanstore.my.id&serverPort=19150";
   // Auto-redirect hanya saat dibuka dari hosting https (GitHub Pages).
   // Saat dibuka sebagai file lokal, redirect dimatikan supaya preview tidak membuka game.
-  if (location.protocol === "https:" || location.protocol === "http:") {
-    setTimeout(function () { window.location.href = JOIN; }, 900);
-  }
+  // Auto-redirect dibatalkan otomatis kalau pengunjung mulai membaca/berinteraksi.
+  (function () {
+    if (!(location.protocol === "https:" || location.protocol === "http:")) return;
+    var note = document.getElementById("autoNote");
+    var secs = 10;
+    var done = false;
+    var timer;
+    function stop(msg) {
+      done = true;
+      if (timer) clearInterval(timer);
+      if (note) note.textContent = msg;
+    }
+    function tick() {
+      if (done) return;
+      if (secs <= 0) {
+        done = true;
+        clearInterval(timer);
+        if (note) note.textContent = "Membuka Minecraft…";
+        window.location.href = JOIN;
+        return;
+      }
+      if (note) note.textContent = "Membuka Minecraft otomatis dalam " + secs + " detik… (klik / scroll untuk batal)";
+      secs--;
+    }
+    tick();
+    timer = setInterval(tick, 1000);
+    ["pointerdown", "keydown", "touchstart", "scroll", "wheel"].forEach(function (ev) {
+      window.addEventListener(ev, function () {
+        if (!done) stop("Redirect otomatis dibatalkan. Tekan LANGSUNG MAIN kapan saja.");
+      }, { passive: true });
+    });
+  })();
 </script>
 </body>
 </html>
